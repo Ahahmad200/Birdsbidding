@@ -1,0 +1,166 @@
+// Version: 1.0.0
+type ChangeType__495018816 = {#Restock; #Usage};
+type Crop__544743228 =
+  {
+    var actualHarvestDate : ?Timestamp__301639476;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    var cropType : Text;
+    var expectedHarvestDate : Timestamp__301639476;
+    var growthStage : GrowthStage__486963679;
+    id : Nat;
+    var name : Text;
+    var notes : Text;
+    var plantDate : Timestamp__301639476;
+    var quantityPlanted : Float;
+    var yieldAmount : ?Float
+  };
+type GrowthStage__486963679 =
+  {#Flowering; #Fruiting; #Harvested; #Mature; #Seedling; #Vegetative};
+type HealthRecord__228039445 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    eventDate : Timestamp__301639476;
+    eventType : Text;
+    id : Nat;
+    livestockId : Nat;
+    nextVaccinationDate : ?Timestamp__301639476;
+    vetNotes : Text
+  };
+type HealthStatus__390557698 = {#Deceased; #Healthy; #Recovering; #Sick};
+type InventoryHistory__646486742 =
+  {
+    changeAmount : Float;
+    changeType : ChangeType__495018816;
+    id : Nat;
+    itemId : Nat;
+    notes : Text;
+    recordedAt : Timestamp__301639476;
+    recordedBy : UserId__158757552
+  };
+type InventoryItem__416531074 =
+  {
+    var category : ItemCategory__254608998;
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    var minimumThreshold : Float;
+    var name : Text;
+    var notes : Text;
+    var quantity : Float;
+    var unit : Text;
+    var updatedAt : Timestamp__301639476
+  };
+type ItemCategory__254608998 =
+  {#Equipment; #Fertilizer; #Other; #Seeds; #Tools};
+type Livestock__343172672 =
+  {
+    var age : Float;
+    var animalType : Text;
+    var breed : Text;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    var healthStatus : HealthStatus__390557698;
+    id : Nat;
+    var notes : Text;
+    var weight : Float
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Priority__695711595 = {#High; #Low; #Medium};
+type Role__300349085 = {#Admin; #Manager; #Worker};
+type TaskStatus__843367325 = {#Completed; #InProgress; #Pending};
+type Task__431803600 =
+  {
+    assignedBy : UserId__158757552;
+    var assignedTo : UserId__158757552;
+    createdAt : Timestamp__301639476;
+    var description : Text;
+    var dueDate : Timestamp__301639476;
+    id : Nat;
+    var notes : Text;
+    var priority : Priority__695711595;
+    var status : TaskStatus__843367325;
+    var title : Text;
+    var updatedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type TransactionType__292612052 = {#Expense; #Income};
+type Transaction__367285679 =
+  {
+    var amount : Float;
+    var category : Text;
+    createdAt : Timestamp__301639476;
+    var description : Text;
+    id : Nat;
+    recordedBy : UserId__158757552;
+    var transactionDate : Timestamp__301639476;
+    var transactionType : TransactionType__292612052
+  };
+type UserId__158757552 = Principal;
+type UserProfile__775633023 =
+  {
+    createdAt : Timestamp__301639476;
+    var email : Text;
+    var farmLocation : Text;
+    id : UserId__158757552;
+    var name : Text;
+    var role : Role__300349085
+  };
+actor {
+  stable crops :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Crop__544743228]];
+      var elementIndex : Nat__490723111
+    };
+  stable healthRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HealthRecord__228039445]];
+      var elementIndex : Nat__490723111
+    };
+  stable inventoryHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?InventoryHistory__646486742]];
+      var elementIndex : Nat__490723111
+    };
+  stable inventoryItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?InventoryItem__416531074]];
+      var elementIndex : Nat__490723111
+    };
+  stable livestock :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Livestock__343172672]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextCropId : Nat;
+  stable var nextHealthRecordId : Nat;
+  stable var nextHistoryId : Nat;
+  stable var nextItemId : Nat;
+  stable var nextLivestockId : Nat;
+  stable var nextTaskId : Nat;
+  stable var nextTransactionId : Nat;
+  stable tasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Task__431803600]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__367285679]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserProfile__775633023]];
+      var elementIndex : Nat__490723111
+    }
+};

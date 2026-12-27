@@ -1,0 +1,374 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type WeatherData = 
+ record {
+   alerts: vec text;
+   condition: text;
+   description: text;
+   humidity: float64;
+   location: text;
+   rawJson: text;
+   temperature: float64;
+   windSpeed: float64;
+ };
+type UserProfileView = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   farmLocation: text;
+   id: UserId;
+   name: text;
+   role: Role;
+ };
+type UserId = principal;
+type UpdateTransactionInput = 
+ record {
+   amount: float64;
+   category: text;
+   description: text;
+   transactionDate: Timestamp;
+   transactionType: TransactionType;
+ };
+type UpdateTaskInput = 
+ record {
+   assignedTo: UserId;
+   description: text;
+   dueDate: Timestamp;
+   notes: text;
+   priority: Priority;
+   title: text;
+ };
+type UpdateProfileInput = 
+ record {
+   email: text;
+   farmLocation: text;
+   name: text;
+ };
+type UpdateLivestockInput = 
+ record {
+   age: float64;
+   animalType: text;
+   breed: text;
+   healthStatus: HealthStatus;
+   notes: text;
+   weight: float64;
+ };
+type UpdateInventoryItemInput = 
+ record {
+   category: ItemCategory;
+   minimumThreshold: float64;
+   name: text;
+   notes: text;
+   quantity: float64;
+   unit: text;
+ };
+type UpdateCropInput = 
+ record {
+   actualHarvestDate: opt Timestamp;
+   cropType: text;
+   expectedHarvestDate: Timestamp;
+   growthStage: GrowthStage;
+   name: text;
+   notes: text;
+   plantDate: Timestamp;
+   quantityPlanted: float64;
+   yieldAmount: opt float64;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TransactionView = 
+ record {
+   amount: float64;
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: nat;
+   recordedBy: UserId;
+   transactionDate: Timestamp;
+   transactionType: TransactionType;
+ };
+type TransactionType = 
+ variant {
+   Expense;
+   Income;
+ };
+type Timestamp = int;
+type TaskView = 
+ record {
+   assignedBy: UserId;
+   assignedTo: UserId;
+   createdAt: Timestamp;
+   description: text;
+   dueDate: Timestamp;
+   id: nat;
+   notes: text;
+   priority: Priority;
+   status: TaskStatus;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type TaskStatus = 
+ variant {
+   Completed;
+   InProgress;
+   Pending;
+ };
+type Role = 
+ variant {
+   Admin;
+   Manager;
+   Worker;
+ };
+type RegisterUserInput = 
+ record {
+   email: text;
+   farmLocation: text;
+   name: text;
+   role: Role;
+ };
+type RecordInventoryChangeInput = 
+ record {
+   changeAmount: float64;
+   changeType: ChangeType;
+   itemId: nat;
+   notes: text;
+ };
+type Priority = 
+ variant {
+   High;
+   Low;
+   Medium;
+ };
+type PeriodFilter = 
+ record {
+   fromDate: Timestamp;
+   toDate: Timestamp;
+ };
+type LivestockView = 
+ record {
+   age: float64;
+   animalType: text;
+   breed: text;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   healthStatus: HealthStatus;
+   id: nat;
+   notes: text;
+   weight: float64;
+ };
+type ItemCategory = 
+ variant {
+   Equipment;
+   Fertilizer;
+   Other;
+   Seeds;
+   Tools;
+ };
+type InventoryItemView = 
+ record {
+   category: ItemCategory;
+   createdAt: Timestamp;
+   id: nat;
+   minimumThreshold: float64;
+   name: text;
+   notes: text;
+   quantity: float64;
+   unit: text;
+   updatedAt: Timestamp;
+ };
+type InventoryHistory = 
+ record {
+   changeAmount: float64;
+   changeType: ChangeType;
+   id: nat;
+   itemId: nat;
+   notes: text;
+   recordedAt: Timestamp;
+   recordedBy: UserId;
+ };
+type HealthStatus = 
+ variant {
+   Deceased;
+   Healthy;
+   Recovering;
+   Sick;
+ };
+type HealthRecord = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   eventDate: Timestamp;
+   eventType: text;
+   id: nat;
+   livestockId: nat;
+   nextVaccinationDate: opt Timestamp;
+   vetNotes: text;
+ };
+type GrowthStage = 
+ variant {
+   Flowering;
+   Fruiting;
+   Harvested;
+   Mature;
+   Seedling;
+   Vegetative;
+ };
+type FinancialSummary = 
+ record {
+   netProfit: float64;
+   totalExpenses: float64;
+   totalIncome: float64;
+ };
+type DashboardStats = 
+ record {
+   activeLivestock: nat;
+   completedTasks: nat;
+   lowStockCount: nat;
+   monthlyExpenses: float64;
+   monthlyIncome: float64;
+   netProfit: float64;
+   pendingTasks: nat;
+   totalCrops: nat;
+   totalInventoryItems: nat;
+ };
+type CropView = 
+ record {
+   actualHarvestDate: opt Timestamp;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   cropType: text;
+   expectedHarvestDate: Timestamp;
+   growthStage: GrowthStage;
+   id: nat;
+   name: text;
+   notes: text;
+   plantDate: Timestamp;
+   quantityPlanted: float64;
+   yieldAmount: opt float64;
+ };
+type ChangeType = 
+ variant {
+   Restock;
+   Usage;
+ };
+type AddTransactionInput = 
+ record {
+   amount: float64;
+   category: text;
+   description: text;
+   transactionDate: Timestamp;
+   transactionType: TransactionType;
+ };
+type AddTaskInput = 
+ record {
+   assignedTo: UserId;
+   description: text;
+   dueDate: Timestamp;
+   notes: text;
+   priority: Priority;
+   title: text;
+ };
+type AddLivestockInput = 
+ record {
+   age: float64;
+   animalType: text;
+   breed: text;
+   healthStatus: HealthStatus;
+   notes: text;
+   weight: float64;
+ };
+type AddInventoryItemInput = 
+ record {
+   category: ItemCategory;
+   minimumThreshold: float64;
+   name: text;
+   notes: text;
+   quantity: float64;
+   unit: text;
+ };
+type AddHealthRecordInput = 
+ record {
+   description: text;
+   eventDate: Timestamp;
+   eventType: text;
+   livestockId: nat;
+   nextVaccinationDate: opt Timestamp;
+   vetNotes: text;
+ };
+type AddCropInput = 
+ record {
+   cropType: text;
+   expectedHarvestDate: Timestamp;
+   growthStage: GrowthStage;
+   name: text;
+   notes: text;
+   plantDate: Timestamp;
+   quantityPlanted: float64;
+ };
+service : {
+  addCrop: (input: AddCropInput) -> (CropView);
+  addHealthRecord: (input: AddHealthRecordInput) -> (HealthRecord);
+  addInventoryItem: (input: AddInventoryItemInput) -> (InventoryItemView);
+  addLivestock: (input: AddLivestockInput) -> (LivestockView);
+  addTask: (input: AddTaskInput) -> (TaskView);
+  addTransaction: (input: AddTransactionInput) -> (TransactionView);
+  adminUpdateUserRole: (targetId: UserId, newRole: Role) ->
+   (opt UserProfileView);
+  deleteCrop: (id: nat) -> (bool);
+  deleteInventoryItem: (id: nat) -> (bool);
+  deleteLivestock: (id: nat) -> (bool);
+  deleteTask: (id: nat) -> (bool);
+  deleteTransaction: (id: nat) -> (bool);
+  getCrop: (id: nat) -> (opt CropView) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getFinancialSummary: (period: PeriodFilter) -> (FinancialSummary) query;
+  getInventoryItem: (id: nat) -> (opt InventoryItemView) query;
+  getLivestock: (id: nat) -> (opt LivestockView) query;
+  getLowStockItems: () -> (vec InventoryItemView) query;
+  getMyProfile: () -> (opt UserProfileView) query;
+  getTask: (id: nat) -> (opt TaskView) query;
+  getTransaction: (id: nat) -> (opt TransactionView) query;
+  getWeather: (location: text) -> (WeatherData);
+  listCrops: () -> (vec CropView) query;
+  listHealthRecords: (livestockId: nat) -> (vec HealthRecord) query;
+  listInventoryHistory: (itemId: nat) -> (vec InventoryHistory) query;
+  listInventoryItems: () -> (vec InventoryItemView) query;
+  listLivestock: () -> (vec LivestockView) query;
+  listMyTasks: () -> (vec TaskView) query;
+  listTasks: () -> (vec TaskView) query;
+  listTasksByAssignee: (assignee: UserId) -> (vec TaskView) query;
+  listTransactions: () -> (vec TransactionView) query;
+  listUsers: () -> (vec UserProfileView) query;
+  recordInventoryChange: (input: RecordInventoryChangeInput) ->
+   (InventoryHistory);
+  registerUser: (input: RegisterUserInput) -> (UserProfileView);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCrop: (id: nat, input: UpdateCropInput) -> (opt CropView);
+  updateInventoryItem: (id: nat, input: UpdateInventoryItemInput) ->
+   (opt InventoryItemView);
+  updateLivestock: (id: nat, input: UpdateLivestockInput) ->
+   (opt LivestockView);
+  updateMyProfile: (input: UpdateProfileInput) -> (opt UserProfileView);
+  updateTask: (id: nat, input: UpdateTaskInput) -> (opt TaskView);
+  updateTaskStatus: (id: nat, newStatus: TaskStatus) -> (opt TaskView);
+  updateTransaction: (id: nat, input: UpdateTransactionInput) ->
+   (opt TransactionView);
+}
