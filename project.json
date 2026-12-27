@@ -1,0 +1,31 @@
+{
+  "overview": "A production-ready Farm Management System for farmers, agribusiness managers, and agricultural organizations. Manage crops, livestock, inventory, tasks, and finances from a single modern dashboard with real-time weather, role-based access, dark mode, and English/Hausa localization.",
+  "features": [
+    "Role-based access control (Admin, Manager, Worker) with Internet Identity login",
+    "Dashboard with real-time statistics, charts, and weather widget",
+    "Crop Management — track planting/harvest dates, growth stages, and yield",
+    "Livestock Management — health records, vaccination tracking, feeding schedules",
+    "Inventory Management — seeds, fertilizers, tools with low-stock alerts",
+    "Task & Workforce Management — assign tasks, track status, manage workers",
+    "Financial Management — income/expense records and profit/loss summaries",
+    "Weather Integration — real-time conditions and crop-specific alerts",
+    "Dark mode toggle and English/Hausa language support",
+    "Responsive mobile-first design with agricultural green/earthy theme"
+  ],
+  "category": "productivity",
+  "tags": [
+    "farm-management",
+    "agriculture",
+    "dashboard",
+    "crop-tracking",
+    "livestock",
+    "inventory",
+    "finance",
+    "weather",
+    "role-based-access",
+    "hausa",
+    "dark-mode",
+    "recharts"
+  ],
+  "last_updated": "2026-04-16T07:39:44.542Z"
+}
